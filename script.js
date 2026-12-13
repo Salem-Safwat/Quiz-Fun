@@ -27,7 +27,7 @@ async function startQuiz() {
     startButton.disabled = true;
     startButton.textContent = "Loading...";
     try {
-        var response = await fetch("https://opentdb.com/api.php?amount=5&type=multiple");
+        var response = await fetch("https://opentdb.com/api.php?amount=10&type=multiple");
         var data = await response.json();
         quizQuestions = data.results.map((item) => {
             var answers = item.incorrect_answers.map((ans) => ({
